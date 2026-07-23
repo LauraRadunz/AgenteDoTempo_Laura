@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agente do Tempo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="brand">Agente do <span>Tempo</span></div>
+    <div class="tag">seu painel pessoal de datas &amp; horas</div>
+  </div>
+
+  <!-- PAINEL SUPERIOR -->
+  <div class="panel">
+    <div class="panel-block weekday-block">
+      <p class="eyebrow">Hoje é</p>
+      <div class="weekday-name" id="weekdayName">—</div>
+    </div>
+
+    <div class="panel-block clock-block">
+      <p class="eyebrow">Agora</p>
+      <div class="clock-time">
+        <span id="hh">00</span><span class="colon">:</span><span id="mm">00</span>
+        <span class="sec" id="ss">00</span>
+      </div>
+    </div>
+
+    <div class="panel-block date-block">
+      <div class="date-chip"><span class="num" id="chipDay">--</span><span class="lbl">dia</span></div>
+      <div class="date-chip"><span class="num" id="chipMonth">--</span><span class="lbl">mês</span></div>
+      <div class="date-chip"><span class="num" id="chipYear">----</span><span class="lbl">ano</span></div>
+    </div>
+  </div>
+
+  <!-- GRID DE CARDS -->
+  <div class="grid">
+
+    <!-- CARD: CALCULADORA DE IDADE -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+        </div>
+        <div>
+          <div class="card-title">Calculadora de idade</div>
+          <div class="card-sub">quanto tempo você já viveu, exatamente</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="birthDate">Data de nascimento</label>
+          <input type="date" id="birthDate">
+        </div>
+        <div class="field">
+          <label for="birthTime">Hora (opcional)</label>
+          <input type="time" id="birthTime">
+        </div>
+      </div>
+      <button class="btn" id="calcAgeBtn">Calcular idade</button>
+
+      <div class="result-box" id="ageResult">
+        <div class="stat-grid">
+          <div class="stat"><span class="v" id="ageYears">0</span><span class="l">anos</span></div>
+          <div class="stat"><span class="v" id="ageMonths">0</span><span class="l">meses</span></div>
+          <div class="stat"><span class="v" id="ageDays">0</span><span class="l">dias</span></div>
+          <div class="stat"><span class="v" id="ageHoursExtra">0</span><span class="l">horas</span></div>
+        </div>
+        <div class="life-line" id="lifeLine"></div>
+      </div>
+      <p class="empty-hint" id="ageHint">Preencha a data de nascimento e clique em calcular.</p>
+    </div>
+
+    <!-- CARD: PRÓXIMO ANIVERSÁRIO -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"></path><path d="M4 21h16"></path><path d="M12 3c-1.2 1.4-1.2 2.6 0 4 1.2-1.4 1.2-2.6 0-4Z"></path><path d="M4 13h16"></path></svg>
+        </div>
+        <div>
+          <div class="card-title">Próximo aniversário</div>
+          <div class="card-sub">a contagem para o seu dia</div>
+        </div>
+      </div>
+
+      <div class="result-box" id="bdayResult">
+        <div class="next-bday-hero">
+          <div class="days-left"><span id="bdayDaysLeft">0</span><small>dias até o grande dia</small></div>
+        </div>
+        <div class="divider-note"><span>vai cair em</span></div>
+        <div class="weekday-tag-wrap">
+          <div class="weekday-tag" id="bdayWeekdayTag">—</div>
+        </div>
+        <div class="life-line" id="bdayDetail" style="text-align:center;"></div>
+      </div>
+      <p class="empty-hint" id="bdayHint">Calcule sua idade ao lado para revelar o próximo aniversário.</p>
+    </div>
+
+    <!-- CARD: CONTAGEM REGRESSIVA -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2"></path><circle cx="12" cy="13" r="8"></circle><path d="M9 2h6"></path><path d="M12 2v3"></path></svg>
+        </div>
+        <div>
+          <div class="card-title">Contagem regressiva</div>
+          <div class="card-sub">escolha uma data e acompanhe em tempo real</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="targetDate">Data alvo</label>
+          <input type="date" id="targetDate">
+        </div>
+        <div class="field">
+          <label for="targetTime">Hora</label>
+          <input type="time" id="targetTime" value="00:00">
+        </div>
+      </div>
+      <button class="btn" id="setCountdownBtn">Iniciar contagem</button>
+
+      <div class="result-box" id="countdownResult">
+        <div class="countdown-target-label" id="countdownLabel"></div>
+        <div class="countdown-hero">
+          <div class="cell"><span class="v" id="cdDays">0</span><span class="l">dias</span></div>
+          <div class="cell"><span class="v" id="cdHours">00</span><span class="l">horas</span></div>
+          <div class="cell"><span class="v" id="cdMinutes">00</span><span class="l">min</span></div>
+          <div class="cell"><span class="v" id="cdSeconds">00</span><span class="l">seg</span></div>
+        </div>
+        <div class="countdown-status" id="countdownStatus"></div>
+      </div>
+      <p class="empty-hint" id="countdownHint">Escolha uma data para começar a contagem.</p>
+    </div>
+
+    <!-- CARD: DATAS ESPECIAIS -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="m9 15 2 2 4-4"></path></svg>
+        </div>
+        <div>
+          <div class="card-title">Datas especiais</div>
+          <div class="card-sub">feriados e datas comemorativas do Brasil</div>
+        </div>
+      </div>
+
+      <div class="dates-list" id="datesList"></div>
+    </div>
+
+  </div>
+
+  <footer>agente do tempo · calculado localmente no seu navegador, minuto a minuto</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
